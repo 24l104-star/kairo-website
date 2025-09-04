@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIRO'25</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lovers+Quarrel&family=Marck+Script&family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: #0a0a0a;
+      color: white;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px;
+    }
+
+    /* ================== NAVIGATION ================== */
+    .navi {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: transparent;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      color: white;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .logo img {
+      height: 60px;
+      margin-right: 10px;
+      filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      background: rgba(0, 50, 80, 0.6);
+      border-radius: 25px;
+      padding: 12px 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar .nav-link {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .active {
+      color: #00e5ff;
+    }
+
+    .navbar .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #00e5ff;
+      transition: width 0.3s;
+    }
+
+    .navbar .nav-link:hover::after,
+    .navbar .active::after {
+      width: 100%;
+    }
+
+    .register a {
+      text-decoration: none;
+      background: rgba(0, 80, 120, 0.8);
+      padding: 12px 20px;
+      border-radius: 15px;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      display: inline-block;
+      text-align: center;
+      line-height: 1.3;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .register a:hover {
+      color: #00e5ff;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+      background: rgba(0, 100, 150, 0.9);
+    }
+
+    /* ================== SLIDE 1 ================== */
+    .hero {
+      background:  url('background.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+      padding-top: 100px;
+    }
+
+    .main {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-top: 100px;
+      text-align: center;
+    }
+
+    .card {
+      width: 360px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      max-width: 250px;
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+    }
+
+    .event-date {
+      font-family: 'Lovers Quarrel', cursive;
+      font-size: 52px;
+      margin-bottom: 20px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+
+    .event-details {
+      font-family: 'Marck Script', cursive;
+      font-size: 36px;
+      line-height: 1.5;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    /* ================== SLIDE 2 ================== */
+    .content {
+      background: white;
+      color: white;
+    }
+
+    .content img {
+      max-width: 400px;
+      margin-bottom: 30px;
+      filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.7));
+    }
+
+    .content p {
+      max-width: 800px;
+      font-size: 20px;
+      line-height: 1.6;
+      color: rosybrown;
+    }
+
+    /* ================== SLIDE 3 ================== */
+    .carousel-section {
+      background: linear-gradient(to bottom, #1a2a3a, #0a0a0a);
+      color: white;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-header {
+      width: 100%;
+      text-align: left;
+      padding: 0 60px 30px;
+      font-size: 42px;
+      font-weight: bold;
+      color: #e50914;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .carousel-header::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 42px;
+      background: #e50914;
+      margin-right: 15px;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+    }
+
+    .carousel-container {
+      width: 100%;
+      position: relative;
+      padding: 0 60px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 15px;
+      transition: transform 0.5s ease;
+      padding: 20px 0;
+    }
+
+    .carousel-item {
+      flex: 0 0 300px;
+      height: 170px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .carousel-item:hover {
+      transform: scale(1.08);
+      z-index: 2;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+    }
+
+    .carousel-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .carousel-item p {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+      margin: 0;
+      padding: 20px 10px 10px;
+      font-size: 16px;
+      text-align: left;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: white;
+      font-weight: bold;
+    }
+
+    .carousel-item:hover p {
+      opacity: 1;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      border: none;
+      color: white;
+      font-size: 32px;
+      width: 60px;
+      height: 170px;
+      cursor: pointer;
+      z-index: 3;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arrow:hover {
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    .arrow.left {
+      left: 60px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .arrow.right {
+      right: 60px;
+      border-radius: 8px 0 0 8px;
+    }
+
+    /* ================== SLIDE 4 ================== */
+    .countdown {
+      background: #000;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-container {
+      position: relative;
+      width: 500px;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .glass {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 70%);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.5),
+                  inset 0 0 100px rgba(0, 229, 255, 0.2);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .timer {
+      font-size: 60px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+      font-family: 'Bebas Neue', sans-serif;
+      z-index: 3;
+    }
+
+    .labels {
+      display: flex;
+      gap: 40px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ccc;
+      z-index: 3;
+    }
+
+    /* ================== SLIDE 5 ================== */
+    .about {
+      background: linear-gradient(to bottom, #1a2a3a, #0a0a0a);
+      color: #fff;
+    }
+
+    .about h2 {
+      font-size: 42px;
+      margin-bottom: 30px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .about-content {
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      text-align: left;
+    }
+
+    .about-logo {
+      flex: 0 0 200px;
+    }
+
+    .about-logo img {
+      width: 100%;
+      filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5));
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0a0a0a;
+      color: #ccc;
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid #1a2a3a;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .social-icons a {
+      color: #00e5ff;
+      font-size: 24px;
+      transition: all 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #e50914;
+      transform: translateY(-5px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1200px) {
+      .navbar {
+        gap: 30px;
+        padding: 12px 20px;
+      }
+      
+      .main {
+        gap: 40px;
+      }
+      
+      .card {
+        width: 300px;
+        height: 350px;
+      }
+      
+      .glass-container {
+        width: 400px;
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navi {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .main {
+        flex-direction: column;
+        margin-top: 150px;
+        gap: 40px;
+      }
+      
+      .carousel-header {
+        padding: 0 30px 20px;
+        font-size: 32px;
+      }
+      
+      .carousel-container {
+        padding: 0 30px;
+      }
+      
+      .carousel-item {
+        flex: 0 0 250px;
+        height: 140px;
+      }
+      
+      .glass-container {
+        width: 300px;
+        height: 300px;
+      }
+      
+      .timer {
+        font-size: 40px;
+      }
+      
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .arrow {
+        height: 140px;
+      }
+      
+      .arrow.left {
+        left: 30px;
+      }
+      
+      .arrow.right {
+        right: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div class="navi">
+    <div class="logo">
+      <img src="psg.png" alt="PSG Logo">
+      <div>PSG COLLEGE OF<br>TECHNOLOGY<br>COIMBATORE</div>
+    </div>
+    <div class="navbar">
+      <a href="#" class="nav-link active">HOME</a>
+      <a href="#" class="nav-link">DASHBOARD</a>
+      <a href="#" class="nav-link">EVENTS</a>
+    </div>
+    <div class="register">
+      <a href="#">REGISTER NOW!</a>
+    </div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <section class="hero">
+    <div class="main">
+      <!-- Left Card -->
+      <div class="card">
+        <img src="kairologo.png" alt="Kairo Logo">
+        <img src="KAIRO'25 TEXT.png" alt="Kairo'25 Text">
+      </div>
+
+      <!-- Right Card -->
+      <div class="card">
+        <div class="event-date">march</div>
+        <div>14, 15 & 16</div>
+        <div class="event-details">
+          your gateway to <br>
+          cutting-edge <br>
+          technology
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="content">
+    <img src="KAIRO TEXT (2).png" alt="Kairo Text Logo">
+    <p>
+      KAIRO is PSG College of Technology's premier tech symposium that brings together
+      the brightest minds in technology. With cutting-edge workshops, thrilling competitions,
+      and inspiring talks from industry leaders, KAIRO provides a platform for students to
+      explore, innovate, and excel in the world of technology.
+    </p>
+  </section>
+
+  <!-- SLIDE 3 - Carousel -->
+  <section class="carousel-section">
+    <div class="carousel-header">EVENTS</div>
+    <div class="carousel-container">
+      <button class="arrow left">&#10094;</button>
+      <div class="carousel-track">
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1581094288338-231b058b38b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Robotics Workshop">
+          <p>Robotics Workshop</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Coding Competition">
+          <p>Code Marathon</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="AI Seminar">
+          <p>AI Seminar</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Hackathon">
+          <p>Hackathon</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="IoT Exhibition">
+          <p>IoT Exhibition</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="VR Experience">
+          <p>VR Experience</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Game Development">
+          <p>Game Dev Workshop</p>
+        </a>
+        <a href="#" class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Keynote Speech">
+          <p>Keynote Speech</p>
+        </a>
+      </div>
+      <button class="arrow right">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="countdown">
+    <div class="glass-container">
+      <div class="glass">
+        <div class="timer">72:18:45</div>
+        <div class="labels">
+          <span>DAYS</span>
+          <span>HOURS</span>
+          <span>MINS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="about">
+    <h2>PSG College of Technology</h2>
+    <div class="about-content">
+      <div class="about-logo">
+        <img src="psgtech.jpg" alt="PSG Logo">
+      </div>
+      <div class="about-text">
+        <p>
+          Established in 1951, PSG College of Technology is an autonomous, government-aided,
+          private engineering college in Coimbatore, India. It is affiliated with Anna University
+          and accredited by the National Assessment and Accreditation Council (NAAC) with an 'A+' grade.
+        </p>
+        <p>
+          The institution is known for its strong industry-institute collaboration, innovative teaching methods,
+          and state-of-the-art facilities. It offers undergraduate, postgraduate and doctoral programs in
+          various fields of engineering, technology, and applied sciences.
+        </p>
+        <p>
+          PSG Tech has consistently been ranked among the top engineering institutions in India and
+          has produced numerous alumni who have excelled in various fields globally.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 PSG College of Technology. All Rights Reserved.</p>
+    <p>Contact: kairo@psgtech.edu.in | Phone: +91 422 123 4567</p>
+  </div>
+
+  <!-- JavaScript for Carousel -->
+  <script>
+    const track = document.querySelector('.carousel-track');
+    const items = Array.from(track.children);
+    const prevButton = document.querySelector('.arrow.left');
+    const nextButton = document.querySelector('.arrow.right');
+    const carouselContainer = document.querySelector('.carousel-container');
+    
+    let index = 0;
+    const itemWidth = items[0].getBoundingClientRect().width + 15; // include gap
+    const visibleItems = Math.floor(carouselContainer.offsetWidth / itemWidth);
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${index * itemWidth}px)`;
+    }
+
+    prevButton.addEventListener('click', () => {
+      index = Math.max(index - visibleItems, 0);
+      updateCarousel();
+    });
+
+    nextButton.addEventListener('click', () => {
+      index = Math.min(index + visibleItems, items.length - visibleItems);
+      updateCarousel();
+    });
+
+    // Initialize
+    updateCarousel();
+    
+    // Auto-scroll every 5 seconds
+    setInterval(() => {
+      if (index >= items.length - visibleItems) {
+        index = 0;
+      } else {
+        index++;
+      }
+      updateCarousel();
+    }, 5000);
+  </script>
+</body>
+</html>
