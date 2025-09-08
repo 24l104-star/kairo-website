@@ -43,6 +43,7 @@
       background: transparent;
       backdrop-filter: blur(10px);
     }
+    
 
     .logo {
       display: flex;
@@ -138,8 +139,8 @@
     }
 
     .card {
-      width: 360px;
-      height: 400px;
+      width: 600px;
+      height: 550px;
       background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
       border-radius: 15px;
@@ -153,6 +154,22 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       transition: transform 0.3s;
     }
+    .logo-center {
+      position: relative;
+      top:90px;
+      height:300px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.logo-center img {
+  display: block;
+  margin: 0 auto;
+}
+    
 
     .card:hover {
       transform: translateY(-10px);
@@ -166,10 +183,18 @@
 
     .event-date {
       font-family: 'Lovers Quarrel', cursive;
-      font-size: 64px;
+      font-size: 128px;
       margin-bottom: 20px;
       color: #00e5ff;
       text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+    .date{
+      font-family: 'Marck Script', cursive;
+      font-size: 36px;
+      line-height: 1.5;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+
     }
 
     .event-details {
@@ -184,6 +209,25 @@
     .content {
       background: white;
       color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    
+    .content-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      padding: 40px;
     }
 
     .content img {
@@ -192,11 +236,62 @@
       filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.7));
     }
 
+    .content h2 {
+      font-size: 34px;
+      color: #00e5ff;
+      margin-bottom: 30px;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      left:-20px;
+    }
+
     .content p {
       max-width: 800px;
-      font-size: 20px;
+      font-size: 24px;
       line-height: 1.6;
       color: rosybrown;
+      margin-bottom: 40px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .feature {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 25px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+    }
+    
+    .feature i {
+      font-size: 40px;
+      color: #00e5ff;
+      margin-bottom: 15px;
+    }
+    
+    .feature h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    
+    .feature p {
+      font-size: 16px;
+      color: #ccc;
+      margin-bottom: 0;
     }
 
     /* ================== SLIDE 3 ================== */
@@ -477,6 +572,10 @@
         width: 400px;
         height: 400px;
       }
+      
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 900px) {
@@ -531,6 +630,10 @@
       .arrow.right {
         right: 30px;
       }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -557,14 +660,18 @@
     <div class="main">
       <!-- Left Card -->
       <div class="card">
-        <img src="kairologo.png" alt="Kairo Logo">
+
+        <div class="logo-center">
+          <img src="kairologo.png" alt="Kairo Logo">
+        </div>
+        
         <img src="KAIRO'25 TEXT.png" alt="Kairo'25 Text">
       </div>
 
       <!-- Right Card -->
       <div class="card">
         <div class="event-date">march</div>
-        <div>14, 15 & 16</div>
+        <div class="date">14, 15 & 16</div>
         <div class="event-details">
           your gateway to <br>
           cutting-edge <br>
@@ -574,15 +681,38 @@
     </div>
   </section>
 
-  <!-- SLIDE 2 -->
+  <!-- SLIDE 2 - UPDATED -->
   <section class="content">
-    <img src="KAIRO TEXT (2).png" alt="Kairo Text Logo">
-    <p>
-      KAIRO is PSG College of Technology's premier tech symposium that brings together
-      the brightest minds in technology. With cutting-edge workshops, thrilling competitions,
-      and inspiring talks from industry leaders, KAIRO provides a platform for students to
-      explore, innovate, and excel in the world of technology.
-    </p>
+    <div class="content-container">
+      <img src="KAIRO TEXT (2).png" alt="Kairo Text Logo">
+      <h2>Why Attend KAIRO'25?</h2>
+      <p>
+        KAIRO is PSG College of Technology's premier tech symposium that brings together
+        the brightest minds in technology. With cutting-edge workshops, thrilling competitions,
+        and inspiring talks from industry leaders, KAIRO provides a platform for students to
+        explore, innovate, and excel in the world of technology.
+      </p>
+      
+      <div class="features-grid">
+        <div class="feature">
+          <i class="fas fa-microphone"></i>
+          <h3>Expert Talks</h3>
+          <p>Learn from industry leaders and visionaries shaping the future of technology.</p>
+        </div>
+        
+        <div class="feature">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Workshops</h3>
+          <p>Hands-on sessions on emerging technologies and development practices.</p>
+        </div>
+        
+        <div class="feature">
+          <i class="fas fa-trophy"></i>
+          <h3>Competitions</h3>
+          <p>Showcase your skills in various technical events and win exciting prizes.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SLIDE 3 - Carousel -->
@@ -721,5 +851,4 @@
     }, 5000);
   </script>
 </body>
-
 </html>
